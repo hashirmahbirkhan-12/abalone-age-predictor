@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Abalone Age Predictor</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #f2f6fa; margin: 0; }
+    .box { max-width: 480px; margin: 40px auto; background: white; padding: 24px;
+           border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,.15); }
+    h1 { font-size: 22px; text-align: center; }
+    label { display: block; margin-top: 12px; font-weight: bold; }
+    input, select { width: 100%; padding: 8px; margin-top: 4px; box-sizing: border-box; }
+    button { width: 100%; margin-top: 20px; padding: 10px; background: #1f6feb;
+             color: white; border: none; border-radius: 6px; font-size: 16px; cursor: pointer; }
+    .error { background: #fde2e2; color: #a00; padding: 10px; border-radius: 6px; margin-bottom: 10px; }
+    .note { font-size: 13px; color: #555; }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h1>Abalone Age Predictor</h1>
+    <p>Enter the abalone measurements to predict its number of rings (age).</p>
+    <p class="note">Use the dataset's units, for example Length 0.455, Diameter 0.365, Height 0.095.</p>
+    {% if error %}<div class="error">{{ error }}</div>{% endif %}
+    <form method="POST" action="/predict">
+      <label>Sex</label>
+      <select name="Sex">
+        <option value="M" {{ 'selected' if values.get('Sex')=='M' }}>Male (M)</option>
+        <option value="F" {{ 'selected' if values.get('Sex')=='F' }}>Female (F)</option>
+        <option value="I" {{ 'selected' if values.get('Sex')=='I' }}>Infant (I)</option>
+      </select>
+      {% for f in ["Length","Diameter","Height","Whole_weight","Shucked_weight","Viscera_weight","Shell_weight"] %}
+      <label>{{ f.replace('_',' ') }}</label>
+      <input type="text" name="{{ f }}" value="{{ values.get(f,'') }}">
+      {% endfor %}
+      <button type="submit">Predict</button>
+    </form>
+  </div>
+</body>
+</html>

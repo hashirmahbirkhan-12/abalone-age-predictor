@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Prediction Result</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #f2f6fa; margin: 0; }
+    .box { max-width: 480px; margin: 40px auto; background: white; padding: 24px;
+           border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,.15); text-align: center; }
+    .big { font-size: 40px; color: #1f6feb; margin: 10px 0; }
+    a { display: inline-block; margin-top: 16px; color: #1f6feb; }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h1>Prediction Result</h1>
+    <p>Predicted number of rings:</p>
+    <div class="big">{{ rings }}</div>
+    <p>Estimated age: about <b>{{ age }}</b> years</p>
+    <a href="/">Make another prediction</a>
+  </div>
+</body>
+</html>
